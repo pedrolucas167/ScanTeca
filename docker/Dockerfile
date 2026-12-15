@@ -24,7 +24,9 @@ RUN test -n "$NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY" && \
     CLERK_SECRET_KEY=sk_test_dummy DATABASE_URL=postgresql://scanteca_dev:scanteca_dev_local@127.0.0.1:5432/scanteca_container_dev npm run build
 
 FROM node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS runtime
-RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
+# A imagem base oficial nem sempre acompanha as correções de segurança do Debian;
+# o upgrade no build aplica os pacotes corrigidos que o scan da imagem exige.
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
 # The standalone server uses node directly; package managers are build-time tools.
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn-* && \
     rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
