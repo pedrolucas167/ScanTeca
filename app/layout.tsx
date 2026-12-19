@@ -19,7 +19,6 @@ import AccentPicker from "@/components/ui/AccentPicker";
 import PwaRegister from "@/components/ui/PwaRegister";
 import UnifiedNotifications from "@/components/ui/UnifiedNotifications";
 import PushOptIn from "@/components/ui/PushOptIn";
-import InstallPrompt from "@/components/ui/InstallPrompt";
 import AdminLink from "@/components/ui/AdminLink";
 import MobileNav from "@/components/ui/MobileNav";
 import NavigationDropdown from "@/components/ui/NavigationDropdown";
@@ -59,8 +58,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Scanteca",
-  description: "Scanteca - biblioteca pessoal com scanner de códigos ISBN",
+  metadataBase: new URL("https://scanteca.vercel.app"),
+  title: "Scanteca — catalogue seus livros por ISBN e organize sua biblioteca pessoal",
+  description:
+    "Catalogue seus livros físicos escaneando o código de barras ISBN, organize sua estante e biblioteca pessoal, acompanhe sua jornada de leitura e converse com o seu acervo pelo Oráculo. Gratuito, sem cartão.",
   applicationName: "Scanteca",
   manifest: "/manifest.json",
   appleWebApp: {
@@ -304,10 +305,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </footer>
           <Show when="signed-in">
             <PushOptIn />
-            <InstallPrompt />
           </Show>
+          <PwaRegister />
         </ClerkProvider>
-        <PwaRegister />
         <RoutePrefetch />
       </body>
     </html>
