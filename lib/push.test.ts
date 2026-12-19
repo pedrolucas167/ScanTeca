@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({
   configure: vi.fn(), send: vi.fn(), subscriptions: vi.fn(), preferences: vi.fn(),
   remove: vi.fn(), goal: vi.fn(),
 }));
-vi.mock("web-push", () => ({ default: { setVapidDetails: mocks.configure, sendNotification: mocks.send } }));
+vi.mock("web-push", () => ({ setVapidDetails: mocks.configure, sendNotification: mocks.send }));
 vi.mock("@/lib/prisma", () => ({ prisma: {
   pushSubscription: { findMany: mocks.subscriptions, deleteMany: mocks.remove },
   notificationPreference: { findMany: mocks.preferences },
