@@ -58,8 +58,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Scanteca",
-  description: "Scanteca - biblioteca pessoal com scanner de códigos ISBN",
+  metadataBase: new URL("https://scanteca.vercel.app"),
+  title: "Scanteca — catalogue seus livros por ISBN e organize sua biblioteca pessoal",
+  description:
+    "Catalogue seus livros físicos escaneando o código de barras ISBN, organize sua estante e biblioteca pessoal, acompanhe sua jornada de leitura e converse com o seu acervo pelo Oráculo. Gratuito, sem cartão.",
   applicationName: "Scanteca",
   manifest: "/manifest.json",
   appleWebApp: {
