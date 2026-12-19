@@ -1,4 +1,4 @@
-import webpush from "web-push";
+import { sendNotification, setVapidDetails } from "web-push";
 import { prisma } from "@/lib/prisma";
 import { getAnnualGoalStatus } from "@/modules/reading";
 
@@ -18,7 +18,7 @@ function ensureVapid(): boolean {
   const publicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
   const privateKey = process.env.VAPID_PRIVATE_KEY;
   if (!publicKey || !privateKey) return false;
-  webpush.setVapidDetails(
+  setVapidDetails(
     process.env.VAPID_SUBJECT || "mailto:contato@scanteca.app",
     publicKey,
     privateKey
@@ -69,7 +69,7 @@ export async function sendPush(
   await Promise.all(
     subs.map(async (sub) => {
       try {
-        await webpush.sendNotification(
+        await sendNotification(
           {
             endpoint: sub.endpoint,
             keys: { p256dh: sub.p256dh, auth: sub.auth },
